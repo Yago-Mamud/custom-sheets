@@ -164,7 +164,7 @@
 /* ASIDE */
 	aside {
 		position: sticky;
-		top: 6rem; 
+		top: var(--header-height, 6rem);
 		left: 0;
 		height: calc(100dvh - 6rem);
 		z-index: 2;
@@ -199,19 +199,29 @@
 		transition: border-color 0.2s ease, transform 0.1s ease;
 		width: 100%;
 	}
-	.card:active {
-		cursor: grabbing;
-	}
-	.card-title {
+	.cardTitle {
 		font-family: 'bold';
-		font-size: 1.5rem;
+		font-size: var(--font-sm);
 		color: var(--text1);
+	}
+	.cardSubtitle {
+		font-family: 'main';
+		font-size: var(--font-ptt);
+		color: var(--text4);
 	}
 	.card button {
 		height: 100%;
 		border: none; 
 	}
-	.draggable {
+	.card input {
+		border: 1px solid var(--border1);
+		border-radius: 8px;
+		padding: 0.5rem;
+	}
+	.draggable, #addManually {
+		background-color: var(--background1);
+	}
+	.draggable:active {
 		cursor: grab;
 	}
 	.draggable:hover .card {
