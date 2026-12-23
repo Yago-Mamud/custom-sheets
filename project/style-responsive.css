@@ -1,0 +1,28 @@
+@media (max-width: 1024px) {
+	main {
+		position: relative;
+	}
+	aside#sidebar {
+		position: fixed;
+		top: var(--header-height, 6rem);
+		left: 0;
+		width: 100vw;
+		max-width: 100vw;
+	}
+	aside#sidebar.disabled {
+		max-width: 100vw;
+		width: 100vw;
+		border-width: 1px;
+		transform: translateX(-100%);
+		visibility: hidden;
+	}
+	header h1 {
+		font-size: var(--font-ptt);
+	}
+	.card {
+		width: 100%;
+	}
+}
+@media (min-width: 1024px) {
+	
+}

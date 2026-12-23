@@ -108,7 +108,7 @@
 		justify-content: center;
 		align-content: center;
 	}
-	.cardContainer, aside {
+	.cardContainer {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -118,20 +118,6 @@
 		overflow: auto;
 		transition: 0.5s;
 	}
-	.cardContainer {
-		border: 1px solid blue;
-	}
-	aside {
-		max-width: 20%;
-		border: 1px solid red;
-		overflow: hidden;
-		transition: max-width 0.2s ease, border-width 0.5s ease;
-	}
-	.disabled {
-		transform: translateX(-100%);
-		max-width: 0;
-		border-width: 0;
-	}
 /* BUTTONS */
 	button {
 		border: 2px solid var(--border1);
@@ -139,9 +125,6 @@
 		background-image: var(--background1);
 	}
 	button:hover {
-		border: 2px solid var(--gray3);
-		background-image: none;
-		background-color: var(--gray3);
 		cursor: pointer;
 	}
 /* HEADER */
@@ -149,7 +132,8 @@
 		position: sticky;
 		top: 0;
 		width: 100%;
-		height: 6rem;
+		min-height: 6rem;
+		z-index: 3;
 		background-color: var(--background2);
 		border-bottom: 2px solid var(--border1);
 		display: flex;
@@ -158,14 +142,86 @@
 		padding: var(--padding);
 		font-size: var(--font-ptt);
 	}
+	header h1 {
+		font-size: var(--font-md);
+	}
 	header div {
 		display: flex;
 		flex-direction: row;
 		gap: var(--gap);
 	}
-	header div button {
-		height: 100%;
-		width: var(--font-md);
+	.headerButton {
+		min-width: var(--font-md);
+		padding: 0.5rem;
 		font-size: var(--font-sm);
+		background-color: var(--background2);
+		border: 1px solid var(--border1);
+		border-radius: 8px;
+	}
+	.headerButton:hover {
+		background-color: var(--border1);
 	}
 /* ASIDE */
+	aside {
+		position: sticky;
+		top: 6rem; 
+		left: 0;
+		height: calc(100dvh - 6rem);
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		border-right: 2px solid var(--border1);
+		background-color: var(--background1);
+		overflow: auto;
+		flex-direction: column;
+		gap: var(--gap);
+		justify-content: start;
+		padding: var(--padding);
+		flex: none;
+		transition: 0.2s;
+	}
+	.disabled {
+		max-width: 0;
+		border-width: 0;
+		padding: 0;
+	}
+/* DRAGGABLE CARDS */
+	.card {
+		display: grid;
+		grid-template-columns: 1fr 80% 1fr;
+		flex-direction: row;
+		gap: 0.4rem;
+		background-color: var(--background1);
+		border: 2px solid var(--border1);
+		border-radius: 8px;
+		transition: border-color 0.2s ease, transform 0.1s ease;
+		width: 100%;
+	}
+	.card:active {
+		cursor: grabbing;
+	}
+	.card-title {
+		font-family: 'bold';
+		font-size: 1.5rem;
+		color: var(--text1);
+	}
+	.card button {
+		height: 100%;
+		border: none; 
+	}
+	.draggable {
+		cursor: grab;
+	}
+	.draggable:hover .card {
+		border-color: var(--information);
+	}
+	.titleInput {
+		background-color: var(--background2);
+		padding: var(--padding);
+		border-left: 2px solid var(--border1);
+		border-right: 2px solid var(--border1);
+		display: flex;
+		flex-direction: column;
+	}

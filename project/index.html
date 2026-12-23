@@ -5,19 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHANGE THIS</title>
     <link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="style-responsive.css">
 	<link rel="icon" href="assets\images\favicon.png" sizes="any">
 </head>
 <body>
 	<header>
 		<div>
-			<button id="openSidebar">☰</button>
+			<button id="openSidebar" class="headerButton">☰ Cards</button>
+			<button id="createCardsButton" class="headerButton">+ Create Cards</button>
 		</div>
 		<h1>Custom Sheets</h1>
 	</header>
 	<main class="flexbox">
-		<aside id="sidebar" class="disabled">
-			<div class="container">
-				<h1>Hello, world!</h1>
+		<aside id="sidebar" class="flexbox">
+			<!--CARD-->
+			<div id="a" class="card" data-field-type="text">
+				<button class="draggable">⠿</button>
+				<div class="titleInput">
+					<span class="card-title">Campo de Texto</span>
+					<input class="input" placeholder="Input">
+				</div>
+				<button>+</button>
 			</div>
 		</aside>
 		<div class="flexbox cardContainer">
