@@ -187,6 +187,23 @@
 		border-width: 0;
 		padding: 0;
 	}
+	#presetCardsContainer {
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap);
+	}
+	.switchContainer {
+		border: 1px solid var(--border1);
+		background-color: var(--border1);
+		border-radius: 8px;
+		width: 100%;
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.switchContainer button {
+		background-color: var(--border1);
+		padding: var(--padding);
+	}
 /* DRAGGABLE CARDS */
 	.card {
 		display: grid;
@@ -203,11 +220,13 @@
 		font-family: 'bold';
 		font-size: var(--font-sm);
 		color: var(--text1);
+		line-break: anywhere;
 	}
 	.cardSubtitle {
 		font-family: 'main';
 		font-size: var(--font-ptt);
 		color: var(--text4);
+		line-break: anywhere;
 	}
 	.card button {
 		height: 100%;
@@ -235,3 +254,10 @@
 		display: flex;
 		flex-direction: column;
 	}
+/* HAS TO BE AT THE END OF THE CSS */
+.inactive {
+	display: none !important;
+}
+.active {
+	background-color: var(--background2) !important;
+}

@@ -24,5 +24,8 @@
 	}
 }
 @media (min-width: 1024px) {
-	
+	.card {
+		min-width: 20vw;
+		max-width: 25vw;
+	}
 }

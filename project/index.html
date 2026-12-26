@@ -18,19 +18,23 @@
 	</header>
 	<main class="flexbox">
 		<aside id="sidebar" class="flexbox">
-			<div id="presetCardsContainer">
+			<div class="switchContainer">
+				<button data-changeID="presetCardsContainer" class="changeTab active">Preset</button>
+				<button data-changeID="customCardsContainer" class="changeTab ">Custom</button>
+			</div>
+			<div class="changeable" id="presetCardsContainer">
 				<!--CARD-->
 				<div id="a" class="card" data-field-type="text">
 					<button class="draggable">⠿</button>
 					<div class="titleInput">
-						<span class="cardTitle">Campo de Texto</span>
-						<span class="cardSubtitle">Campo de Texto</span>	
+						<span class="cardTitle">Placeholder</span>
+						<span class="cardSubtitle">Placeholder</span>	
 						<input class="input" placeholder="Input">
 					</div>
 					<button id="addManually">+</button>
 				</div>
 			</div>
-			<div id="customCardsContainer">
+			<div class="changeable" id="customCardsContainer">
 			</div>
 		</aside>
 		<div class="flexbox cardContainer">

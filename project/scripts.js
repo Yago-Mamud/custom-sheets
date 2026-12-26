@@ -10,7 +10,7 @@ openSidebar.addEventListener("click", ()=> {
     }
     isSidebarActive = !isSidebarActive
 })
-//
+//ADJUSTS THE SIDEBAR HEIGHT 
 const header = document.querySelector("header");
 function syncHeaderHeight() {
 	if (!header) return;
@@ -18,3 +18,23 @@ function syncHeaderHeight() {
 }
 syncHeaderHeight();
 window.addEventListener("resize", syncHeaderHeight);
+//CHANGES TABS
+const changeTab = document.querySelectorAll(".changeTab");
+const changeable = document.querySelectorAll(".changeable");
+changeTab.forEach((current)=> {
+    current.addEventListener("click", (event)=> {
+        let changeID = current.getAttribute("data-changeID");
+        changeable.forEach((container)=> {
+            let containerID = container.id;
+            if (changeID === containerID) {
+                changeTab.forEach((x)=>{
+                    x.classList.remove("active");
+                    event.target.classList.add("active");
+                })
+                container.classList.remove("inactive");
+            } else {
+                container.classList.add("inactive");
+            }
+        })
+    });
+})
