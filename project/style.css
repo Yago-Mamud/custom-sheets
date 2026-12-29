@@ -108,16 +108,6 @@
 		justify-content: center;
 		align-content: center;
 	}
-	.cardContainer {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		height: 100%;
-		flex: 1;
-		overflow: auto;
-		transition: 0.5s;
-	}
 /* BUTTONS */
 	button {
 		border: 2px solid var(--border1);
@@ -180,7 +170,7 @@
 		justify-content: start;
 		padding: var(--padding);
 		flex: none;
-		transition: 0.2s;
+		transition: all 0.2s linear;
 		width: clamp(24rem, 25vw, 36rem);
 	}
 	.disabled {
@@ -193,6 +183,10 @@
 		flex-direction: column;
 		align-items: center;
 		gap: var(--gap);
+	}
+	.changeable {
+		height: 100%;
+		width: 100%;
 	}
 	.switchContainer {
 		border: 1px solid var(--border1);
@@ -248,6 +242,16 @@
 	.draggable:hover .card {
 		border-color: var(--information);
 	}
+	.isDragging {
+		position: fixed;
+		top: 0;
+		left: 0;
+		z-index: 9999;
+		transition: none;
+		pointer-events: none; 
+		width: clamp(24rem, 25vw, 36rem);
+		box-shadow: 0px 0px 12px #000000;
+	}
 	.titleInput {
 		background-color: var(--background2);
 		padding: var(--padding);
@@ -255,6 +259,29 @@
 		border-right: 2px solid var(--border1);
 		display: flex;
 		flex-direction: column;
+	}
+/* DROPZONE */
+	.cardContainer {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		height: 100%;
+		flex: 1;
+		overflow: auto;
+		padding: var(--padding);
+	}
+	#drop {
+		border: 2px solid var(--gray2);
+		border-radius: 8px;
+		background-color: var(--background1);
+		display: flex;
+		flex-direction: column;
+		justify-content: start;
+		align-items: center;
+		padding: var(--padding);
+		height: 100%;
+		width: 100%;
 	}
 /* HAS TO BE AT THE END OF THE CSS */
 	/*tab switching*/

@@ -22,13 +22,33 @@
 				<button data-changeID="presetCardsContainer" class="changeTab active">Preset</button>
 				<button data-changeID="customCardsContainer" class="changeTab ">Custom</button>
 			</div>
-			<div class="changeable" id="presetCardsContainer">
+			<div class="changeable dropZone" id="presetCardsContainer">
 				<h1>Pre made cards.</h1>
 				<!--CARD-->
-				<div id="a" class="card" data-field-type="text">
-					<button class="draggable">⠿</button>
+				<div id="a" class="card draggable" data-field-type="text">
+					<button class="handler">⠿</button>
 					<div class="titleInput">
-						<span class="cardTitle">Placeholder</span>
+						<span class="cardTitle">Placeholder 1</span>
+						<span class="cardSubtitle">Placeholder</span>	
+						<input class="input" placeholder="Input">
+					</div>
+					<button id="addManually">+</button>
+				</div>
+				<!--CARD-->
+				<div id="a" class="card draggable" data-field-type="text">
+					<button class="handler">⠿</button>
+					<div class="titleInput">
+						<span class="cardTitle">Placeholder 2</span>
+						<span class="cardSubtitle">Placeholder</span>	
+						<input class="input" placeholder="Input">
+					</div>
+					<button id="addManually">+</button>
+				</div>
+				<!--CARD-->
+				<div id="a" class="card draggable" data-field-type="text">
+					<button class="handler">⠿</button>
+					<div class="titleInput">
+						<span class="cardTitle">Placeholder 3</span>
 						<span class="cardSubtitle">Placeholder</span>	
 						<input class="input" placeholder="Input">
 					</div>
@@ -40,12 +60,11 @@
 			</div>
 		</aside>
 		<div class="flexbox cardContainer">
-			<div class="container">
-				<h1>Hello, world!</h1>
+			<div class="dropZone" id="drop">
 			</div>
 		</div>
 	</main>
-<script src="scripts.js">
-</script>
+<script src="scripts.js"></script>
+<script src="utilities.js"></script>
 </body>
 </html>
