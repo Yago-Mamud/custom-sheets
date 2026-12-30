@@ -1,39 +1,35 @@
 const draggable = document.querySelectorAll(".draggable");
 draggable.forEach((currentDragging)=>{ 
-    //currentPointerId is required so it wont glitch out
     //currentPointerId is so the code can know which card started which action
     let isDragging = false;
     let currentPointerId = null;
-    //distance between pointer and the upper left corner of the card
-    let offsetX = 0;
-    let offsetY = 0;
     //current box position
     let currentX = 0;
     let currentY = 0;
     currentDragging.addEventListener("pointerdown", (event)=> {
         if (isDragging) return;
-        //makes sure the user is clicking on the handler
-        if (!event.target.closest(".handler")) return;
+        //prevents user from dragging by the <input>
+        if (event.target.closest("input, textarea, select, button, [contenteditable='true']")) {
+            return;
+        }
+        //makes so user can't drag with m2
+        if (event.button !== 0 && event.pointerType === "mouse") return;
         isDragging = true;
         currentPointerId = event.pointerId;
-        //finds the actual position of the card before applying position: fixed in css
-        const rect = currentDragging.getBoundingClientRect();
-        currentX = rect.left;
-        currentY = rect.top;
-        //
-        offsetX = event.clientX - rect.left;
-        offsetY = event.clientY - rect.top;
-        //fixes the current position, which prevents flicking
+        currentX = event.clientX;
+        currentY = event.clientY;
+        //this class has to come before the transform or the card is gonna flick
+        currentDragging.classList.add("isDragging");
+        //removing this will make so the card either flicks or gets positioned wrongfully when dragging
         currentDragging.style.transform = `translate(${currentX}px, ${currentY}px)`;
         //makes so the events keep pointing towards this card even if the cursor leaves it
         currentDragging.setPointerCapture(event.pointerId);
-        currentDragging.classList.add("isDragging");
     });
     currentDragging.addEventListener("pointermove", (event)=> {
         if (!isDragging) return;
         //handles card movement
-        currentX = event.clientX - offsetX;
-        currentY = event.clientY - offsetY;
+        currentX = event.clientX
+        currentY = event.clientY 
         currentDragging.style.transform = (`translate(${currentX}px,${currentY}px)`)
     });
     currentDragging.addEventListener("pointerup",endDragging);
@@ -51,8 +47,8 @@ draggable.forEach((currentDragging)=>{
     function dropHandler() {
         const area = currentDragging.getBoundingClientRect();
         //places a hitbox on the handler
-        const pointX = area.left 
-        const pointY = area.top + area.height/2
+        const pointX = area.left
+        const pointY = area.top
         const elementsUnder = document.elementsFromPoint(pointX, pointY).find((current)=>{
             return current!==currentDragging && !currentDragging.contains(current)
         });
