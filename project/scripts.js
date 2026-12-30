@@ -63,7 +63,11 @@ draggable.forEach((currentDragging)=>{
         //prevents the card from being appended inside its own parent
         if (!target) return;
         if (target !== currentDragging.parentElement){
-            target.appendChild(currentDragging);
+            const clone = currentDragging.cloneNode(true);
+            clone.classList.remove("isDragging");
+            clone.classList.remove("draggable");
+            clone.style.transform = "";
+            target.appendChild(clone);
         }
     }
 });

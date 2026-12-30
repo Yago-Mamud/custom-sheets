@@ -89,6 +89,8 @@
 		flex-direction: row;
 		height: 100%;
 		flex: 1;
+		overflow: hidden;
+		min-height: 0;
 	}
 /* BOXES */
 	.flexbox {
@@ -235,9 +237,6 @@
 		border-radius: 8px;
 		padding: 0.5rem;
 	}
-	.draggable, #addManually {
-		background-color: var(--background1);
-	}
 	.draggable:active {
 		cursor: grab;
 	}
@@ -265,7 +264,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		justify-content: center;
+		justify-content: flex-start;
 		height: 100%;
 		flex: 1;
 		overflow: auto;
@@ -280,8 +279,13 @@
 		justify-content: start;
 		align-items: center;
 		padding: var(--padding);
-		height: 100%;
-		width: 100%;
+		gap: var(--gap);
+		height: fit-content;
+		min-height: 100%;
+		min-width: 100%;
+	}
+	#drop, .card {
+		flex-shrink: 0;
 	}
 /* HAS TO BE AT THE END OF THE CSS */
 	/*tab switching*/
